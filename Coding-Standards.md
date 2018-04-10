@@ -24,10 +24,10 @@ Coding standards used in IPMItool
   function(int arg)
   {
   --->int variable1 = initializer(param1, param2, param3,
-  --->                            param4, param5); /* Indent to the same level, then
-  --->                                                align with spaces */
+  --->                            param4, param5); /* Indent to the same level,
+  --->                                                then align with spaces */
 
-  --->if (short_condition) { /* For short conditions, the curly is on the same line */
+  --->if (short_condition) { /* Short conditions, the curly is on the same line */
   --->--->expression;
   --->}
   ...
