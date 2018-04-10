@@ -210,7 +210,8 @@ Coding standards used in IPMItool
            void *ptr; /* IMPORTANT: ptr is not static */
            /* Allocation of ptr happens here */
            if (error_condition) {
-                   /* free() is right before return from a functin where ptr is defined */
+                   /* free() is right before return from a function
+                      where ptr is defined */
                    free(ptr);
                    return -1;
            }
