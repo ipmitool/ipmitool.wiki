@@ -193,6 +193,30 @@ Coding standards used in IPMItool
 * `malloc()` - return value must be checked, always!
 * `assert()` - don't; really, why would you?
 * `free()` - pointer to memory that has been just freed must be set to NULL immediately!
+   The only exception is when a variable is freed right before leaving its visibility scope.
+   That is like this:
+   ```
+   {
+           void *ptr;
+           /* Allocation of ptr happens here */
+           free(ptr); /* free() is right before the end of visibility of ptr */
+   }
+   ```
+   or this:
+   ```
+   int
+   function(void)
+   {
+           void *ptr; /* IMPORTANT: ptr is not static */
+           /* Allocation of ptr happens here */
+           if (error_condition) {
+                   /* free() is right before return from a functin where ptr is defined */
+                   free(ptr);
+                   return -1;
+           }
+   }   
+   ```
+   In all other cases `free(ptr);` must be immediately followed by `ptr = NULL;`
 * `atoi()`, `atol()` - don't use these, use `str2*()` from `lib/helper.c` - no exceptions!
 * `strto*()` - use `str2*()`. As `str2*()` aren't perfect, and if you really need to
   use `strto*()` functions, then `errno` and, if applicable, `end_ptr` must be checked.
