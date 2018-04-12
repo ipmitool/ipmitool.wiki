@@ -49,3 +49,7 @@ mv "${new_changelog}" ChangeLog
 3. Commit
 4. Tag the commit
 5. Since the process of releasing files at GitHub is yet unknown/not documented, that's it.
+
+## Building in Docker
+
+You can do a throw away build in Docker now. Docker Image is based on Debian Jessie and you can find a Dockerfile [here](https://github.com/zstyblik/docker-ipmitool-builder). Dockerfiles based on other distributions, or links to such Dockerfiles, are welcome!
