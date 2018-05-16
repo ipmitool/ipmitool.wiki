@@ -37,18 +37,21 @@ There are several ways you can contribute:
 
 #### Contribute the changes
  * Please, read [[Coding Standards]] before you do!
- * Changes per commit should be as small as possible. One gigantic diff is hard to review and it will be hard for you to adjust/fix things in it as well.
+ * Changes per commit should be as small as possible. One gigantic diff is hard to review and it will be hard for you to adjust/fix things in it as well;
+ * Do not mix different changes in one commit. That is, don't change logic/algorithm AND formatting in one commit. Do that in two steps;
+ * If you rename/move a file, don't change it in the same commit;
  * Each commit message must be in the following format:
    ```
-   $short_description
+   GH-<issue>: $short_description
 
    $long_description
 
-   Resolves / Partially resolves #<issue>
+   Resolves / Partially resolves ipmitool/ipmitool#<issue>
    Signed-off-by: Your Name <your@email>
    ```
    For $short_description use an imperative form ("Add a new feature", "Fix the ominous bug") and try
    to follow the [50/72 formatting](https://stackoverflow.com/questions/2290016/git-commit-messages-50-72-formatting).
+   Please also mention the subsystem you're changing, e.g. "GH-12345: fru: Fix multirecord area decoding";
  * Then there are two ways to go:
    * Create a pull request:
      * Create a fork on GitHub and clone it to your machine
@@ -64,6 +67,10 @@ There are several ways you can contribute:
        `git push -u origin bugfix/123456`
      * Create a pull request from your branch to the `master` branch of the original project
        using GitHub web interface
+     * If you (or a reviewer) found and fixed a bug, don't push a separate commit. Instead, do a fixup (join the fix
+       with the original commit using `git commit`, `git rebase -i`) in your local repo, then do `git push -f` to the
+       same branch.
+
    * Submit a patch:
      * Clone the [original](https://github.com/ipmitool/ipmitool) project with git:
        `git clone https://github.com/ipmitool/ipmitool.git`
@@ -73,6 +80,7 @@ There are several ways you can contribute:
        `git checkout -b bugfix/123456`
      * Make your changes to the new branch and commit them using
        `git commit --signoff`
+     * Make sure that your branch doesn't contain 'follow up' commits, squash them together with the original commits;
      * Generate patch with git while on your new branch:
        `git format-patch origin/master`
      * Attach the created patch file to the associated issue (preferred) or send it to the mailing list
