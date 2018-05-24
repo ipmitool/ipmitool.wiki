@@ -42,19 +42,20 @@ There are several ways you can contribute:
  * If you rename/move a file, don't change it in the same commit;
  * Each commit message must be in the following format:
    ```
-   GH-<issue>: $short_description
+   $short_description
 
    $long_description
 
    Resolves / Partially resolves ipmitool/ipmitool#<issue>
    Signed-off-by: Your Name <your@email>
    ```
-   You may omit the `GH-<issue>: ` part if your commit is not related to any existing issue and is simple enough
-   to describe the reasoning inside the $long_description or even in $short_description.
+   You may omit the `Resolves` line if your commit is not related to any existing issue
+   and is simple enough to describe the reasoning inside the $long_description or even in $short_description.
 
    For $short_description use an imperative form ("Add a new feature", "Fix the ominous bug") and try
    to follow the [50/72 formatting](https://stackoverflow.com/questions/2290016/git-commit-messages-50-72-formatting).
-   Please also mention the subsystem you're changing, e.g. "GH-12345: fru: Fix multirecord area decoding";
+   Please also mention the subsystem you're changing, e.g. "fru: Fix multirecord area decoding" or
+   "lanplus: Fix MD5 calculation";
  * Then there are two ways to go:
    * Create a pull request:
      * Create a fork on GitHub and clone it to your machine
