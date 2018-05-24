@@ -49,6 +49,9 @@ There are several ways you can contribute:
    Resolves / Partially resolves ipmitool/ipmitool#<issue>
    Signed-off-by: Your Name <your@email>
    ```
+   You may omit the `GH-<issue>: ` part if your commit is not related to any existing issue and is simple enough
+   to describe the reasoning inside the $long_description or even in $short_description.
+
    For $short_description use an imperative form ("Add a new feature", "Fix the ominous bug") and try
    to follow the [50/72 formatting](https://stackoverflow.com/questions/2290016/git-commit-messages-50-72-formatting).
    Please also mention the subsystem you're changing, e.g. "GH-12345: fru: Fix multirecord area decoding";
