@@ -46,9 +46,10 @@ There are several ways you can contribute:
 
    $long_description
 
-   Resolves / Partially resolves ipmitool/ipmitool#<issue>
+   Resolves <or "Partially resolves"> ipmitool/ipmitool#<issue>
    Signed-off-by: Your Name <your@email>
    ```
+   You only need to specify one - either "Resolves" or "Partially resolves", depending on what the commit does.
    You may omit the `Resolves` line if your commit is not related to any existing issue
    and is simple enough to describe the reasoning inside the $long_description or even in $short_description.
 
