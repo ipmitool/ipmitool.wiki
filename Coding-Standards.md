@@ -16,7 +16,10 @@
   int timeout_ms; /* Time to wait (in ms) for the <action> to finish */
   ```
 ## Function and variable naming
-  * Be descriptive:
+
+  ### Choosing names
+
+    Be descriptive:
 
     ```c
     /* BAD */
@@ -29,17 +32,9 @@
     int ipmi_error_counter;
     char *ipmi_response_buffer;
     ```
-    
-  * Case style.
 
-    Please always use `snake_case` and never ever use `CamelCase`.
+  ### Choosing names for OEM-specific entities
 
-    ```c
-    int IPMIvariableForSomePurpose; /* REALLY bad! */
-    int ipmi_variable_for_some_purpose; /* GOOD */
-    ```
-
-  * Naming OEM functions and variables.
     Use `oem_<oemname>_<entity_name>` scheme. Therefore:
 
     ```c
@@ -51,6 +46,15 @@
     /* GOOD */
     int oem_mycompany_descriptive_variable_name;
     int oem_acme_get_platform_id(struct ipmi_intf *);
+    ```
+    
+  ### Case style
+
+    Please always use `snake_case` and never ever use `CamelCase`.
+
+    ```c
+    int IPMIvariableForSomePurpose; /* REALLY bad! */
+    int ipmi_variable_for_some_purpose; /* GOOD */
     ```
 
 ## Indentation and alignment
