@@ -1,7 +1,7 @@
-Coding standards used in IPMItool
-==================
+# Coding standards used in IPMItool
 
-* Documentation - at least a bit of documentation is required.
+## Documentation
+  At least a bit of documentation is required.
   Don't comment obvious things (e.g. do not repeat the code in English),
   but do explain the general idea of your code, the purpose of your variables,
   and the units they hold. Use descriptive names for your functions and variables.
@@ -15,7 +15,7 @@ Coding standards used in IPMItool
   ```c
   int timeout_ms; /* Time to wait (in ms) for the <action> to finish */
   ```
-* Function and variable naming
+## Function and variable naming
   * Be descriptive:
 
     ```c
@@ -53,7 +53,9 @@ Coding standards used in IPMItool
     int oem_acme_get_platform_id(struct ipmi_intf *);
     ```
 
-* Indentation and alignment - only tabulator is allowed for indentation, and spaces should
+## Indentation and alignment
+
+  Only tabulator is allowed for indentation, and spaces should
   be used for alignment within the same indentation level. Here the `--->` symbol
   represents a tabulator, in further examples this symbol is not used, but tabulators
   are still implied for indents:
@@ -84,19 +86,36 @@ Coding standards used in IPMItool
   }
   ```
   This technique makes it irrelevant what size of tabstop is used, the code will always look properly;
-* Try to stick to line width of 80 chars considering tab size of 8 characters.
+
+## Code width
+
+  Try to stick to line width of 80 chars considering tab size of 8 characters.
   If your code is too deeply indented and doesn't fit, it's a sign that it needs refactoring.
   Some exceptions, if justified, may be accepted though;
-* Code readability shouldn't be sacrificed over line width;
-* Absolutely no trailing white spaces or tabulators - no exceptions
-* There is no space between function name and parenthesis
+
+## Code readability
+
+  Readability shouldn't be sacrificed over line width.
+
+## Trailing spaces
+
+  Absolutely no trailing white spaces or tabulators - no exceptions.
+
+## Function call formatting
+
+  There is no space between function name and parenthesis
   ```c
   memset (&data, 0, sizeof(data)); /* <- NO! */
   memcpy(&dst, &src, sizeof (src)); /* <- NO! */
   ```
-* Functions
+
+## Function definition
+
+  Function return type shall be put on a separate line.
+  If a function is static, the `static` keyword must be on a separate line as well and precede everything else.
 
   ```c
+  static
   struct ipmi_rs *
   get_some_stuff()
   {
@@ -110,7 +129,14 @@ Coding standards used in IPMItool
           return 0;
   }
 
-* Conditional `if` block
+## Conditionals formatting
+
+* General rule
+  
+  An opening curly immediately follows the conditional operator.
+  Contents of the code block are indented one level deeper than the conditional operator.
+  The `else` and `else if` keywords, if required, are put on the same line with the closing
+  curly and are immediately followed by the next opening curly:
 
   ```c
   if (ptr == NULL) {
@@ -127,12 +153,35 @@ Coding standards used in IPMItool
 
   printf("Nice to meet you.");
   ```
-* Conditional `switch` block
+* Exceptions
+
+  The opening curly may be put on the line right after the closing parenthesis
+  of the condition if the condition is multi-line. That is to improve readability:
 
   ```c
-  /* Both styles are accepted, although the latter 
-   * consumes more indentation, therefore isn't suitable 
-   * everywhere.
+  while (some_boolean_function(with, some, parameters, that, is, long, enough)
+         && some_other_quite_long_a_condtion
+         || maybe_some_event_more_conditions)
+  {
+          /* Curly on the above line visually separates the condition from the code */
+          code_goes_here();
+          ...
+  }
+  ```
+
+## Conditional `switch` blocks
+
+  Do not indent the `case` lines. Do not enclose case bodies in curlies.
+  One `case` per line, please. If  you need to have some code in a `case` and then
+  fall through to the next `case`, use `__attribute__ ((fallthrough));` and put an
+  explicit `/* fall through */` comment at the end of the falling case to indicate
+  your intent to the reader and to the [compiler](https://stackoverflow.com/questions/44511436/how-to-do-an-explicit-fall-through-in-c).
+
+  **Example:**
+
+  ```c
+  /* Both styles are accepted, although the former requires more
+   * indentation, therefore isn't suitable everywhere.
    */
   switch (typecode) {
           case 0:
@@ -144,11 +193,16 @@ Coding standards used in IPMItool
                   break;
   }
 
+  /* Preferred */
+  j = 12;
   switch (typecode) {
   case 0:
           /* comment */
           i = 0;
           break;
+  case -1: __attribute__ ((fallthrough));
+          j = 37;
+          /* fall through */
   case 1:
           i = 1;
           break;
@@ -161,8 +215,8 @@ Coding standards used in IPMItool
   }
   ```
 
-* Conditional `switch` block - **DO NOT** - if you ever find yourself in need of the following,
-  then you're doing something wrong. Simply - don't and put "some code here" into a function.
+  If you ever find yourself in need of the following, then you're doing something wrong.
+  Simply - don't and put "some code here" into a function.
 
   ```c
   switch (foo) {
@@ -180,9 +234,10 @@ Coding standards used in IPMItool
   }
   ```
 
-* Comments
+## Comments
 
-  **Unacceptable ways to comment the code**
+### Unacceptable ways to comment the code
+
   ```c
 
   if (ptr == NULL) { /* don't put comment here */
@@ -200,7 +255,8 @@ Coding standards used in IPMItool
   // C++ comment - use only C-style comments!
   ```
 
-  **Preferred ways to comment the code**
+### Preferred ways to comment the code
+
   ```c
   if (ptr == NULL) {
           /* put comment here */
@@ -214,34 +270,46 @@ Coding standards used in IPMItool
   uint8_t *ptr = NULL; /* in-line comments are not encouraged, but mostly ok */
   ```
 
-* Pointers - the following applies to all situations in code!
+## Pointers
+
+  The following applies to all situations in the code:
 
   ```c
   uint8_t * data; /* WRONG: No free-floating asterisks */
   uint8_t *data; /* CORRECT: Asterisk sticks to the variable name */
   ```
 
-* Casts - don't put space between parenthesis and variable name
+## Casts
+
+  Don't put a space between a parenthesis and a variable name:
 
   ```c
   i = (int) j; /* WRONG */
   i = (int)j; /* CORRECT */
   ```
 
-* `malloc()` - return value must be checked, always!
-* `assert()` - don't; really, why would you?
-* `free()` - pointer to memory that has been just freed must be set to NULL immediately!
+## Assertions
+
+  `assert()` - don't; really, why would you?
+
+## Memory allocation
+
+  `malloc()` - return value must be checked, always!
+
+  `free()` - pointer to memory that has been just freed must be set to NULL immediately!
    The only exception is when a variable is freed right before leaving its visibility scope.
    That is like this:
-   ```
+
+   ```c
    {
            void *ptr;
            /* Allocation of ptr happens here */
            free(ptr); /* free() is right before the end of visibility of ptr */
    }
    ```
+
    or this:
-   ```
+   ```c
    int
    function(void)
    {
@@ -255,11 +323,17 @@ Coding standards used in IPMItool
            }
    }   
    ```
+
    In all other cases `free(ptr);` must be immediately followed by `ptr = NULL;`
-* `atoi()`, `atol()` - don't use these, use `str2*()` from `lib/helper.c` - no exceptions!
-* `strto*()` - use `str2*()`. As `str2*()` aren't perfect, and if you really need to
-  use `strto*()` functions, then `errno` and, if applicable, `end_ptr` must be checked.
-* Print outs, error messages etc.
+
+## String to number conversion
+
+  `atoi()`, `atol()` - don't use these, use `str2*()` from `lib/helper.c` - no exceptions!
+
+  `strto*()` - use `str2*()`. If they don't fit your needs (yes, they aren't perfect), then
+  it is obligatory to check `errno` and, if applicable, `end_ptr` after the call to `strto*()`.
+
+## Print outs, error messages, etc.
 
   ```c
   /* STDOUT */
@@ -292,16 +366,21 @@ Coding standards used in IPMItool
           return 0;
   }
 
-* Standardized types from _stdint.h_ should be used over generic C types.
+## Types
+
+  Standardized types from _stdint.h_ should be preferred over generic C types.
   This is mandatory for structures!
-* declaration of variables
+
+## Variable declaration
 
   ```c
   /* Please, avoid multiple variables declaration with a single type specifier! */
   int i = 0, validread = 1, thresh_available = 1;
   ```
 
-* "pretty formatting" code - despite it looks pretty, it's rather annoying when code has to be changed.
+## "Pretty" formatting
+
+  Despite it looks pretty, it's rather annoying when the code has to be changed.
   Therefore don't.
 
   ```c
