@@ -15,6 +15,44 @@ Coding standards used in IPMItool
   ```c
   int timeout_ms; /* Time to wait (in ms) for the <action> to finish */
   ```
+* Function and variable naming
+  * Be descriptive:
+
+    ```c
+    /* BAD */
+    int a;
+    int myvar1;
+    int super;
+    char *ptr;
+
+    /* GOOD */
+    int ipmi_error_counter;
+    char *ipmi_response_buffer;
+    ```
+    
+  * Case style.
+
+    Please always use `snake_case` and never ever use `CamelCase`.
+
+    ```c
+    int IPMIvariableForSomePurpose; /* REALLY bad! */
+    int ipmi_variable_for_some_purpose; /* GOOD */
+    ```
+
+  * Naming OEM functions and variables.
+    Use `oem_<oemname>_<entity_name>` scheme. Therefore:
+
+    ```c
+    /* BAD */
+    int ipmi_my_super_variable;
+    int my_super_variable;
+    int ipmi_mycompany_descriptive_variable_name;
+
+    /* GOOD */
+    int oem_mycompany_descriptive_variable_name;
+    int oem_acme_get_platform_id(struct ipmi_intf *);
+    ```
+
 * Indentation and alignment - only tabulator is allowed for indentation, and spaces should
   be used for alignment within the same indentation level. Here the `--->` symbol
   represents a tabulator, in further examples this symbol is not used, but tabulators
