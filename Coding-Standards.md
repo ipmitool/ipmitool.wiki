@@ -19,43 +19,43 @@
 
   ### Choosing names
 
-    Be descriptive:
+  Be descriptive:
 
-    ```c
-    /* BAD */
-    int a;
-    int myvar1;
-    int super;
-    char *ptr;
+  ```c
+  /* BAD */
+  int a;
+  int myvar1;
+  int super;
+  char *ptr;
 
-    /* GOOD */
-    int ipmi_error_counter;
-    char *ipmi_response_buffer;
-    ```
+  /* GOOD */
+  int ipmi_error_counter;
+  char *ipmi_response_buffer;
+  ```
 
   ### Choosing names for OEM-specific entities
 
-    Use `oem_<oemname>_<entity_name>` scheme. Therefore:
+  Use `oem_<oemname>_<entity_name>` scheme. Therefore:
 
-    ```c
-    /* BAD */
-    int ipmi_my_super_variable;
-    int my_super_variable;
-    int ipmi_mycompany_descriptive_variable_name;
+  ```c
+  /* BAD */
+  int ipmi_my_super_variable;
+  int my_super_variable;
+  int ipmi_mycompany_descriptive_variable_name;
 
-    /* GOOD */
-    int oem_mycompany_descriptive_variable_name;
-    int oem_acme_get_platform_id(struct ipmi_intf *);
-    ```
+  /* GOOD */
+  int oem_mycompany_descriptive_variable_name;
+  int oem_acme_get_platform_id(struct ipmi_intf *);
+  ```
     
   ### Case style
 
-    Please always use `snake_case` and never ever use `CamelCase`.
+  Please always use `snake_case` and never ever use `CamelCase`.
 
-    ```c
-    int IPMIvariableForSomePurpose; /* REALLY bad! */
-    int ipmi_variable_for_some_purpose; /* GOOD */
-    ```
+  ```c
+  int IPMIvariableForSomePurpose; /* REALLY bad! */
+  int ipmi_variable_for_some_purpose; /* GOOD */
+  ```
 
 ## Indentation and alignment
 
@@ -63,6 +63,7 @@
   be used for alignment within the same indentation level. Here the `--->` symbol
   represents a tabulator, in further examples this symbol is not used, but tabulators
   are still implied for indents:
+
   ```c
   void
   function(int arg)
@@ -136,7 +137,7 @@
 
 ## Conditionals formatting
 
-* General rule
+### General rule
   
   An opening curly immediately follows the conditional operator.
   Contents of the code block are indented one level deeper than the conditional operator.
@@ -158,7 +159,7 @@
 
   printf("Nice to meet you.");
   ```
-* Exceptions
+### Exceptions
 
   The opening curly may be put on the line right after the closing parenthesis
   of the condition if the condition is multi-line. That is to improve readability:
