@@ -164,7 +164,9 @@
          && some_other_quite_long_a_condtion
          || maybe_some_event_more_conditions)
   {
-          /* Curly on the above line visually separates the condition from the code */
+          /* Curly on the above line visually separates the
+           * condition from the code
+           */
           code_goes_here();
           ...
   }
