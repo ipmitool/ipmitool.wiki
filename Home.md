@@ -70,6 +70,31 @@ There are several ways you can contribute:
        `git commit --signoff`
      * Push the branch back to your fork on GitHub:
        `git push -u origin bugfix/123456`
+     * Test that you can fast-forward merge your changes to upstream `master`:
+
+       ```
+       git co -b usptream-master upstream/master
+       git merge --ff-only bugfix/123456
+       ```
+
+     * Rebase your code if necessary. Do NOT merge upstream `master` into your branch and do NOT
+       create any other sort of 'Update to master' commits:
+
+       ```
+       git fetch upstream/master
+       git co bugfix/123456 # this is your branch you want upstream to pull from
+       git rebase -i upstream/master
+       ```
+
+       During the interactive rebase you may drop unneeded commits, reorder commits, or squash (group) them together.
+       If there are any conflicts with upstream `master`, you will be able to resolve them at this step.
+
+       Then update your branch:
+
+       ```
+       git push -f
+       ```
+
      * Create a pull request from your branch to the `master` branch of the original project
        using GitHub web interface
      * If you (or a reviewer) found and fixed a bug, don't push a separate commit. Instead, do a fixup (join the fix
