@@ -35,17 +35,35 @@
 
   ### Choosing names for OEM-specific entities
 
-  Use `oem_<oemname>_<entity_name>` scheme. Therefore:
-
+  For all exported symbols, that is: all non-static global variables, all non-static functions,
+  and all typedefs and macros defined in header files, use `oem_<oemname>_` or `OEM_<OEMNAME>_` prefix.
+  For non-exported (static symbols and macros defined in `.c` files) you may use any names you like.
+  Remember that `ipmi_` and `IPMI_` prefixes may be used by main `ipmitool` code and other modules.
+  Thus, using those prefixes is not recommended even for symbols with local visibility.
+  
   ```c
-  /* BAD */
+  /* BAD for .h files */
+  #define MYMACRO 1245
+
   int ipmi_my_super_variable;
   int my_super_variable;
   int ipmi_mycompany_descriptive_variable_name;
 
-  /* GOOD */
+  /* GOOD for both .h and .c files */
+  #define OEM_MYCOMPANY_DESCRIPTIVE_MACRO_NAME 1245
+
   int oem_mycompany_descriptive_variable_name;
   int oem_acme_get_platform_id(struct ipmi_intf *);
+
+  /* GOOD for .c files only */
+  #define MY_LOCAL_MACRO 4524
+  static int my_local_var;
+
+  static
+  void
+  my_helper_function() {
+      ...
+  }
   ```
     
   ### Case style
