@@ -41,6 +41,7 @@ There are several ways you can contribute:
  * Do not mix different changes in one commit. That is, don't change logic/algorithm AND formatting in one commit. Do that in two steps;
  * If you rename/move a file, don't change it in the same commit;
  * Each commit message must be in the following format:
+
    ```
    $short_description
 
@@ -49,6 +50,7 @@ There are several ways you can contribute:
    Resolves <or "Partially resolves"> ipmitool/ipmitool#<issue>
    Signed-off-by: Your Name <your@email>
    ```
+
    You only need to specify one - either "Resolves" or "Partially resolves", depending on what the commit does.
    You may omit the `Resolves` line if your commit is not related to any existing issue
    and is simple enough to describe the reasoning inside the $long_description or even in $short_description.
@@ -63,13 +65,23 @@ There are several ways you can contribute:
      * Create a branch for your changes, use `bugfix/<issue>` as the name for your branch. If you're
        submitting a new feature, then use `feature/<issue>` instead. The `<issue>` part stands for
        the ID of the associated  GitHub issue:      
+
        ```
        git checkout -b bugfix/123456 
        ```
+
      * Make changes to your branch and commit them using
-       `git commit --signoff`
+
+       ```
+       git commit --signoff
+       ```
+
      * Push the branch back to your fork on GitHub:
-       `git push -u origin bugfix/123456`
+
+       ```
+       git push -u origin bugfix/123456
+       ```
+
      * Test that you can fast-forward merge your changes to upstream `master`:
 
        ```
@@ -103,16 +115,32 @@ There are several ways you can contribute:
 
    * Submit a patch:
      * Clone the [original](https://github.com/ipmitool/ipmitool) project with git:
-       `git clone https://github.com/ipmitool/ipmitool.git`
+
+       ```
+       git clone https://github.com/ipmitool/ipmitool.git
+       ```
+
      * Create a branch for your changes, use `bugfix/<issue>` as the name for your branch. If you're
        submitting a new feature, then use `feature/<issue>` instead. The `<issue>` part stands for
        the ID of the associated  GitHub issue:
-       `git checkout -b bugfix/123456`
+
+       ```
+       git checkout -b bugfix/123456
+       ```
+
      * Make your changes to the new branch and commit them using
-       `git commit --signoff`
+
+       ```
+       git commit --signoff
+       ```
+
      * Make sure that your branch doesn't contain 'follow up' commits, squash them together with the original commits;
      * Generate patch with git while on your new branch:
-       `git format-patch origin/master`
+
+       ```
+       git format-patch origin/master
+       ```
+
      * Attach the created patch file to the associated issue (preferred) or send it to the mailing list
 
 ####  Support/help other users
