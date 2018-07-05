@@ -1,6 +1,72 @@
 # Coding standards used in IPMItool
 
 ## Documentation
+
+### Magic numbers
+
+  No magic numbers are allowed. Ever. Always define a descriptively named macro and use it.
+  Magic numbers are absolutely non-maintainable. Nobody but the author knows the meaning.
+  Yes, comments can mitigate that. No, that's not a valid workaround.
+
+  This is BAD, a criminal offense, deserves capital punishment:
+
+  ```c
+  int
+  some_function(int param1, char param2)
+  {
+      int localvar[27];
+      ...
+      localvar[16] = (param1 << 7) + 2;
+      localvar[4] = (param2 * 3) >> 7 - 2; /* Are these the same 7 and 2 as above? */
+      ...
+      if (something) {
+          return  19;
+      }
+      ...
+      return 19; /* Is this the same 19 as above? What happens
+                  * if someone changes it here and forgets the above?
+                  */
+  }
+  ```
+
+  This on the contrary is fine:
+
+  ```c
+  #define ENTITY_MAX_COUNT 27 /* There can't be more than 27 entities as
+                               * per Super Specification 2.0
+                               */
+  /* See Super Specification 2.0, section 35.1 */
+  #define PARAM_SHIFT 7
+  #define PARAM_OFFSET 2
+  #define PARAM2_FACTOR 3
+
+  #define PARAM1_IDX 16 /* Super specification 2.0, section 35.4 */
+  #define PARAM2_IDX 4 /* Super specification 2.0, section 35.5 */
+
+  typedef enum {
+      MY_FINE = 0,
+      ...
+      MY_ERROR = 19,
+      ...
+  } my_error_t;
+
+  my_error_t
+  some_function(int param1, char param2)
+  {
+      int localvar[ENTITY_MAX_COUNT];
+      ...
+      localvar[PARAM1_IDX] = (param1 << PARAM_SHIFT) + PARAM_OFFSET;
+      localvar[PARAM2_IDX] = (param2 * PARAM2_FACTOR) >> PARAM_SHIFT - PARAM_OFFSET;
+      ...
+      if (something) {
+          return  MY_ERROR;
+      }
+      ...
+      return MY_ERROR;
+  }
+  ```
+### Comments
+
   At least a bit of documentation is required.
   Don't comment obvious things (e.g. do not repeat the code in English),
   but do explain the general idea of your code, the purpose of your variables,
@@ -8,7 +74,7 @@
 
   This is bad:
   ```c
-  int t;
+  int t; /* Integer variable t */
   ```
 
   And this is good:
