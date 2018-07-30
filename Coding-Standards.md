@@ -85,22 +85,10 @@
 
   Please stick to lower_snake_case for everything except MACROs (those use UPPER_SNAKE_CASE).
   Please use context-specific prefixes (like `ipmi_` or `oem_mycompany_`, see below) for all
-  globally visible entities. Please use type-specific suffixes for enums, structs, unions and typedefs:
+  globally visible entities. Please use `_t` suffix on typedefs:
 
   ```c
-  enum oem_mycompany_superenum_e {
-    /* whatever */
-  };
-
   typedef int[OEM_MYCOMPANY_SOME_DIMENSION] oem_mycompany_sometype_t;
-
-  struct ipmi_some_structure_s {
-    /* whatever */
-  };
-
-  union ipmi_some_union_u {
-    /* whatever */
-  };
   ```
 
   Please avoid using Hungarian notation or other type-specific prefixes or suffixes on variable names except when absolutely necessary:
