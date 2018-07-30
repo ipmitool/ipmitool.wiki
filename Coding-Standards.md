@@ -121,7 +121,9 @@
   int my_helper_func()
   {
     int counter;
-    char s_counter[BUFSIZE]; /* For holding the string representation of the counter variable */
+    char s_counter[BUFSIZE]; /* For holding the string representation
+                              * of the counter variable
+                              */
     char counter_str[BUFSIZE]; /* Another version */
     /* whatever */
   }
