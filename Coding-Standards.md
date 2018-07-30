@@ -81,6 +81,52 @@
   ```c
   int timeout_ms; /* Time to wait (in ms) for the <action> to finish */
   ```
+## Entity names notation
+
+  Please stick to lower_snake_case for everything except MACROs (those use UPPER_SNAKE_CASE).
+  Please use context-specific prefixes (like `ipmi_` or `oem_mycompany_`, see below) for all
+  globally visible entities. Please use type-specific suffixes for enums, structs, unions and typedefs:
+
+  ```c
+  enum oem_mycompany_superenum_e {
+    /* whatever */
+  };
+
+  typedef int[OEM_MYCOMPANY_SOME_DIMENSION] oem_mycompany_sometype_t;
+
+  struct ipmi_some_structure_s {
+    /* whatever */
+  };
+
+  union ipmi_some_union_u {
+    /* whatever */
+  };
+  ```
+
+  Please avoid using Hungarian notation or other type-specific prefixes or suffixes on variable names except when absolutely necessary:
+
+  ```c
+  /* BAD */
+  static
+  int my_helper_func()
+  {
+    int icounter;
+    char *sname;
+    float fdivident;
+    /* whatever */
+  }
+
+  /* OK */
+  static
+  int my_helper_func()
+  {
+    int counter;
+    char s_counter[BUFSIZE]; /* For holding the string representation of the counter variable */
+    char counter_str[BUFSIZE]; /* Another version */
+    /* whatever */
+  }
+  ```
+
 ## Function and variable naming
 
   ### Choosing names
