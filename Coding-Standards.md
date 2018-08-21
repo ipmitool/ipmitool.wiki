@@ -265,9 +265,9 @@
   curly and are immediately followed by the next opening curly:
 
   ```c
-  if (ptr == NULL) {
+  if (!ptr) {
           /* do stuff */
-  } else if (ptr !== NULL) {
+  } else if (ptr) {
           /* do something else */
   } else {
           /* just in case */
@@ -368,7 +368,7 @@
 
   ```c
 
-  if (ptr == NULL) { /* don't put comment here */
+  if (!ptr) { /* don't put comment here */
           return (-1);
   }
 
@@ -386,7 +386,7 @@
 ### Preferred ways to comment the code
 
   ```c
-  if (ptr == NULL) {
+  if (!ptr) {
           /* put comment here */
           return (-1);
   }
@@ -486,7 +486,7 @@
   main()
   {
           /* Some code */
-          if (rsp == NULL) {
+          if (!rsp) {
                   lprintf(LOG_ERR,
   "But it isn't ok on a nested level or for single-line prints.");
                   return (-1);
