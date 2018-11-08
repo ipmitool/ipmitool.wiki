@@ -461,9 +461,12 @@
   `strto*()` - use `str2*()`. If they don't fit your needs (yes, they aren't perfect), then
   it is obligatory to check `errno` and, if applicable, `end_ptr` after the call to `strto*()`.
 
-## Endianness and byteswapping
+## Architectures
 
-ipmitool may be built for different architectures, so please always consider host endianness.
+ipmitool may be built for different architectures, so please always consider host endianness and word size.
+
+### Endianness and byteswapping
+
 IPMI itself is mostly little-endian, so when dealing with IPMI commands you have to swap bytes for big-endian hosts.
 This is a common task, and all means for that have long been developed. Please do not reinvent the wheel.
 Use the existing `ipmi*toh()` and `htoipmi*()` functions. They exist for 32, 24 and 16-bit integers and are declared in `ipmitool/helper.h`.
@@ -490,6 +493,28 @@ Use the existing `ipmi*toh()` and `htoipmi*()` functions. They exist for 32, 24 
     htoipmi32(session->out_seq, msg[len]);
     len += sizeof(uint32_t);
 ```
+### Printing out values
+
+Some hosts have 32-bit words, some have 64-bit ones, who knows what other dragons may emerge in future.
+Integer format specifiers for `printf()`, such as `%d` or `%l` assume different input value width depending on the host architecture. What compiles well on x86_64 will produce a warning for 32-bit systems and vice versa.
+Thus, alway be safe and use C99's format specifiers when printing fixed-width integer values from ipmitool.
+
+**Don't:**
+```c
+    uint32_t val;
+    ...
+    lprintf("Value: %lu", val);
+```
+
+**Do:**
+```c
+    #include <inttypes.h>
+    ...
+    uint32_t val;
+    ...
+    lprintf("Value: %" PRIu32, val);
+```
+
 ## Print outs, error messages, etc.
 
   ```c
