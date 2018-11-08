@@ -461,6 +461,35 @@
   `strto*()` - use `str2*()`. If they don't fit your needs (yes, they aren't perfect), then
   it is obligatory to check `errno` and, if applicable, `end_ptr` after the call to `strto*()`.
 
+## Endianness and byteswapping
+
+ipmitool may be built for different architectures, so please always consider host endianness.
+IPMI itself is mostly little-endian, so when dealing with IPMI commands you have to swap bytes for big-endian hosts.
+This is a common task, and all means for that have long been developed. Please do not reinvent the wheel.
+Use the existing `ipmi*toh()` and `htoipmi*()` functions. They exist for 32, 24 and 16-bit integers and are declared in `ipmitool/helper.h`.
+
+**Wrong:**
+```c   
+    lprintf("Value: 0x%06x", (data[VAL_OFFSET] << 16 ) |
+                             (data[VAL_OFFSET + 1] << 8) |
+                             data[VAL_OFFSET + 2]);
+
+    msg[len++] = session->out_seq & 0xff;
+    msg[len++] = (session->out_seq >> 8) & 0xff;
+    msg[len++] = (session->out_seq >> 16) & 0xff;
+    msg[len++] = (session->out_seq >> 24) & 0xff;
+```
+
+**Right:**
+```c   
+    #include <ipmitool/helper.h>
+    #include <inttypes.h>
+    ...
+    lprintf("Value: 0x%06" PRIx32, ipmi24toh(&data[VAL_OFFSET]));    
+
+    htoipmi32(session->out_seq, msg[len]);
+    len += sizeof(uint32_t);
+```
 ## Print outs, error messages, etc.
 
   ```c
