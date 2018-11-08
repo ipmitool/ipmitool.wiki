@@ -490,7 +490,7 @@ Use the existing `ipmi*toh()` and `htoipmi*()` functions. They exist for 32, 24 
     ...
     lprintf("Value: 0x%06" PRIx32, ipmi24toh(&data[VAL_OFFSET]));    
 
-    htoipmi32(session->out_seq, msg[len]);
+    htoipmi32(session->out_seq, &msg[len]);
     len += sizeof(uint32_t);
 ```
 ### Printing out values
