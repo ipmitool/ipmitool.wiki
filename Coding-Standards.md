@@ -424,35 +424,31 @@
 
   `malloc()` - return value must be checked, always!
 
-  `free()` - pointer to memory that has been just freed must be set to NULL immediately!
-   The only exception is when a variable is freed right before leaving its visibility scope.
-   That is like this:
+  `free()` - DON'T ever use it. Use `free_n(&ptr)` instead to at once free the memory and set the pointer to NULL.
 
-   ```c
-   {
-           void *ptr;
-           /* Allocation of ptr happens here */
-           free(ptr); /* free() is right before the end of visibility of ptr */
-   }
-   ```
-
-   or this:
+   **Example:**
    ```c
    int
    function(void)
    {
-           void *ptr; /* IMPORTANT: ptr is not static */
-           /* Allocation of ptr happens here */
-           if (error_condition) {
-                   /* free() is right before return from a function
-                      where ptr is defined */
-                   free(ptr);
-                   return -1;
+           int rc = FUNCTION_FAILURE;
+           void *ptr = NULL;
+
+           ptr = malloc(/* size specifier */);
+           if (!ptr) {
+               /* Error handling */
            }
+           ...
+           if (/* error_condition */) {
+                   goto exit;
+           }
+
+           rc = FUNCTION_SUCCESS;
+   exit:
+           free_n(&ptr);
+           return rc;
    }   
    ```
-
-   In all other cases `free(ptr);` must be immediately followed by `ptr = NULL;`
 
 ## String to number conversion
 
