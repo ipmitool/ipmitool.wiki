@@ -91,7 +91,7 @@
   typedef int[OEM_MYCOMPANY_SOME_DIMENSION] oem_mycompany_sometype_t;
   ```
 
-  Please avoid using Hungarian notation or other type-specific prefixes or suffixes on variable names except when absolutely necessary:
+  Please avoid using [Systems Hungarian](https://en.wikipedia.org/wiki/Hungarian_notation#Systems_vs._Apps_Hungarian) notation or other type-specific prefixes or suffixes on variable names except when absolutely necessary. Apps Hungarian is acceptable when justified, but don't abuse it please.
 
   ```c
   /* BAD */
