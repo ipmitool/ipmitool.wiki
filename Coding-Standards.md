@@ -233,6 +233,59 @@
   memset (&data, 0, sizeof(data)); /* <- NO! */
   memcpy(&dst, &src, sizeof (src)); /* <- NO! */
   ```
+## Returning from functions
+
+  ### Centralized exiting
+
+  A quote from [Linux Coding Style](https://www.kernel.org/doc/html/v4.20/process/coding-style.html#centralized-exiting-of-functions) as of kernel 4.20:
+  > Albeit deprecated by some people, the equivalent of the goto statement
+  > is used frequently by compilers in form of the unconditional jump instruction.
+  >
+  > The goto statement comes in handy when a function exits from multiple locations
+  > and some common work such as cleanup has to be done. If there is no cleanup needed then just return directly.
+  >
+  > Choose label names which say what the goto does or why the goto exists. An example
+  > of a good name could be out_free_buffer: if the goto frees buffer. Avoid using GW-BASIC
+  > names like err1: and err2:, as you would have to renumber them if you ever add or remove
+  > exit paths, and they make correctness difficult to verify anyway.
+  >
+  > The rationale for using gotos is:
+  >
+  > - unconditional statements are easier to understand and follow
+  > - nesting is reduced
+  > - errors by not updating individual exit points when making modifications are prevented
+  > - saves the compiler work to optimize redundant code away ;)
+
+  ### Return codes
+
+  Please always default to an error return code unless you're positive that everything is totally fine, in which case you explicitly set the success code before returning. Typically, such setting of the success code happens only once right before the first centralized exit label:
+
+  ```c
+  int function(void)
+  {
+     uint8_t *buf;
+     int rc = -1;
+
+     buf = malloc(SOME_SIZE);
+     if (!buf) {
+         lprintf(LOG_ERROR, "Memory allocation error");
+         goto out_nofree;
+     }
+
+     /* Do something here */
+     ...
+     if (some_failure) {
+         goto out;
+     }
+     ...
+     /* We come to this point only when all previous operations succeeded */
+     rc = 0;
+  out:
+     free_n(&buf);
+  out_nofree:
+     return rc;
+  }
+  ```
 
 ## Function definition
 
