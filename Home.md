@@ -59,6 +59,13 @@ There are several ways you can contribute:
    to follow the [50/72 formatting](https://stackoverflow.com/questions/2290016/git-commit-messages-50-72-formatting).
    Please also mention the subsystem you're changing, e.g. "fru: Fix multirecord area decoding" or
    "lanplus: Fix MD5 calculation";
+
+   **NB:** Please in the description don't just repeat the commit's diff in English, explain *why* you
+   introduce the changes. *What* you do is more or less obvious from the diff, but the motivation for the change
+   and explanation of your approach to the solution is sometimes a mystery (or may become such over time) for
+   reviewers and future developers. Please show some respect and care towards present and future maintainers
+   of your code, explain your decisions in as many details as you can.
+
  * Then there are two ways to go:
    * Create a pull request:
      * Create a fork on GitHub and clone it to your machine
