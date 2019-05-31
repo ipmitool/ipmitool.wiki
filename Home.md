@@ -1,6 +1,6 @@
 ## About
 
-`ipmitool` provides a simple command-line interface to IPMI-enabled devices through various interfaces, such as IPMIv1.5 or IPMIv2.0 LAN, FreeIPMI, OpenIPMI, Serial, USB, Linux/Solaris kernel driver.
+`ipmitool` provides a simple command-line interface to IPMI-enabled devices through various interfaces, such as IPMIv1.5 or IPMIv2.0 LAN, FreeIPMI, OpenIPMI, Serial, USB, Linux/Solaris kernel driver, and even OpenBMC d-bus.
 
 ## How to compile IPMItool from the source
 
