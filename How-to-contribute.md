@@ -5,7 +5,7 @@ Read below on how to deal with that situation!
 
 There are several ways you can contribute:
 
-# 1. Filing an [issue](/ipmitool/ipmitool/issues) for a bug/problem/feature
+# 1. Filie an [issue](/ipmitool/ipmitool/issues) for a bug/problem/feature
  * Be as descriptive as you can. Don't assume anyone knows your setup or can read your mind.
    Attach diagrams, code snippets, log outputs, whatever may help in understanding and reproducing your problem;
    Please pretend you're explaining your problem to someone not familiar with IPMI. Explain why you think what you
@@ -13,9 +13,9 @@ There are several ways you can contribute:
  * If you know a workaround, describe it as well;
  * If you've conducted some investigation/analysis after originally filing the issue, write it down by editing your original post (preferred) or in a comment.
 
-# 2. Contributing the changes
+# 2. Contribute the changes
 
-Changes may be contributed directly to the github project.
+The changes may be submitted directly to the github project.
 Even if you're familiar with the process for other projects, please read on
 for the details and requirements for ipmitool.
 
@@ -112,3 +112,11 @@ for the details and requirements for ipmitool.
   using GitHub web interface
 
 * **IMPORTANT:** If you (or a reviewer) have found and fixed a bug, don't push a separate commit (and of course **DO NOT** create a new branch and a new pull request!), do an amend or fixup, then do `git push -f` to the same branch. Please refer to this [article](https://stackoverflow.com/a/179147/1286717) on StackOverflow for details on how to modify commits in your local repository.
+
+# 3. Support/help other users
+
+Answer questions, code reviews etc.; These are or might be your users as well.
+
+# 4. Test IPMI tool
+
+Perform `ipmitool` tests on your hardware in some specific setups.
